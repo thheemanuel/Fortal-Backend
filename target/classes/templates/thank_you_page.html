@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tack för din donation!</title>
+    <link href="https://fonts.googleapis.com/css?family=Sora&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Sora', sans-serif;
+            font-size: 14px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            background-color: #fcfcfc;
+            display: flex;
+            justify-content: center; 
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .background {
+            width: 100%;
+            height: 100%;
+            background-image: url("/images/bakgroundimage.png");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .header {
+            width: 266px;
+            height: 70px;
+            background-image: url("/images/midnattsloppetlogo.png");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            position: absolute;
+            top: 5%;
+            left: 50%;
+            transform: translate(-50%, -10%);
+        }
+
+        .content {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .confetti {
+            width: 100%;
+            height: 200px;
+            background-image: url("/images/ConfettiMedal.png");
+            background-repeat: no-repeat;
+            background-position: center top;
+            background-size: contain;
+            margin-bottom: 20px;
+        }
+
+        .donation-amount {
+            color: #000;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .thank-you-message {
+            color: #555;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="background"></div>
+        <div class="header"></div>
+        <div class="content">
+            <div class="confetti"></div>
+            <div class="donation-amount" id="donation-amount"></div>
+            <div class="thank-you-message"></div>
+        </div>
+    </div>
+
+    <script>
+        // Extract amount from URL parameter
+        var urlParams = new URLSearchParams(window.location.search);
+        var amount = urlParams.get('amount');
+        
+        // Update donation amount in the HTML
+        var donationAmountElement = document.getElementById('donation-amount');
+        donationAmountElement.textContent = amount + " kr";
+        
+        // Display thank you message
+        var thankYouMessageElement = document.querySelector('.thank-you-message');
+        thankYouMessageElement.textContent = amount + " donerat! Tack så mycket för ert bidrag!";
+    </script>
+</body>
+</html>

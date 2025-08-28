@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnattsloppets Donation Page</title>
+    <link href="https://fonts.googleapis.com/css?family=Sora&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            font-size: 14px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            background-color: #fcfcfc;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .background {
+            width: 100%;
+            height: 100%;
+            background-image: url("/images/bakgroundimage.png");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .header {
+            width: 266px;
+            height: 70px;
+            background-image: url("/images/midnattsloppetlogo.png");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            position: absolute;
+            top: 5%;
+            left: 50%;
+            transform: translate(-50%, -10%);
+        }
+
+        .content {
+            width: 90%;
+            max-width: 400px;
+            height: auto;
+            background-color: #fff;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 12px;
+            padding: 20px;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-text {
+            color: #000;
+            font-weight: 600;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .donation,
+        .phone {
+            margin-bottom: 20px;
+        }
+
+        .donation-label,
+        .phone-label {
+            color: #000;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .donation-input,
+        .phone-input {
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .donation-amount,
+        .phone-number {
+            width: calc(100% - 34px);
+            padding: 10px;
+            border: 1px solid #b3b3b3;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        .donation-icon,
+        .phone-icon {
+            width: 24px;
+            height: 24px;
+            background-color: #fff;
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+        }
+
+        .swish {
+            width: 100%;
+            max-width: 157px;
+            height: 52px;
+            background: linear-gradient(rgba(238, 117, 80, 1), rgba(243, 149, 120, 1));
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .swish-icon {
+            width: 19px;
+            height: 26px;
+            background-image: url("/images/swishlogo.png");
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            margin-right: 10px;
+        }
+
+        .swish-text {
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .submit-button {
+            position: absolute;
+            left: -9999px;
+        }
+
+        @media (max-width: 600px) {
+            .content {
+                width: 90%;
+                padding: 15px;
+            }
+
+            .welcome-text {
+                font-size: 18px;
+            }
+
+            .donation-label,
+            .phone-label {
+                font-size: 14px;
+            }
+
+            .donation-amount,
+            .phone-number {
+                padding: 8px;
+            }
+
+            .swish {
+                width: 100%;
+                max-width: none;
+                height: 45px;
+            }
+
+            .swish-text {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="background"></div>
+        <div class="header"></div>
+        <div class="content">
+            <h1 class="welcome-text">Välkommen till Midnattsloppets donationssida!</h1>
+            <div class="name">För att donera till lag: <span id="team-name-placeholder"></span></div>
+            <form id="swish-form">
+                <div class="donation">
+                    <label for="donation-amount" class="donation-label">Vänligen ange donationsmängd:</label>
+                    <div class="donation-input">
+                        <input type="text" id="donation-amount" class="donation-amount" placeholder="500 SEK" required>
+                        <div class="donation-icon"></div>
+                    </div>
+                </div>
+                <div class="phone">
+                    <label for="phone-number" class="phone-label">Vänligen ange ditt telefonnummer:</label>
+                    <div class="phone-input">
+                        <input type="text" id="phone-number" class="phone-number" placeholder="1234567..." required>
+                        <div class="phone-icon"></div>
+                    </div>
+                </div>
+                <button type="submit" class="submit-button" name="donation"></button>
+            </form>
+            <div class="swish" onclick="document.querySelector('.submit-button').click()">
+                <div class="swish-icon"></div>
+                <span class="swish-text">Öppna Swish</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get the teamName from the URL and decode any URL-encoded characters
+        var teamName = decodeURIComponent(window.location.pathname.split('/').pop());
+
+        // Update the content of the .name div with the teamName
+        document.getElementById("team-name-placeholder").textContent = teamName;
+    </script>
+
+    <script>
+        document.getElementById("swish-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            // Get amount, phone number and teamName from the webpage
+            var amount = document.getElementById("donation-amount").value;
+            var phoneNumber = document.getElementById("phone-number").value;
+            var teamName = window.teamName;
+
+            // Validate phone number
+            if (!isValidPhoneNumber(phoneNumber)) {
+                alert("Vänligen ange ett giltigt telefonnummer.");
+                return;
+            }
+
+            // Static data for payeeAlias, callbackUrl, currency, and message
+            var payeeAlias = "1233516325";
+            var callbackUrl = "https://group-15-7.pvt.dsv.su.se/app/swish/callback";
+            var currency = "SEK";
+
+            // Prepare the request payload
+            var requestData = {
+                "payeePaymentReference": Math.random().toString(36).substr(2, 10),
+                "callbackUrl": callbackUrl,
+                "payerAlias": phoneNumber,
+                "payeeAlias": payeeAlias,
+                "amount": amount,
+                "currency": currency,
+                "message": teamName
+            };
+
+            // Convert requestData to JSON
+            var requestPayload = JSON.stringify(requestData);
+
+            // Endpoint URL for creating payment request
+            var endpoint = "/app/swish/createPaymentRequest";
+            var apiKey = "8292EB40F91DCF46950913B1ECC1AB22ED3F7C7491186059D7FAF71D161D791F";
+
+            fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-API-Key': apiKey  // Include the API key in the headers
+                },
+                body: requestPayload
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    // Parse the response headers to extract the Location URL
+                    var locationUrl = response.headers.get('Location');
+                    if (locationUrl) {
+                        // Prompt the user to open Swish mobile app
+                        alert("Vänligen öppna Swish applikationen för att slutföra betalningen.");
+                        // Extract the identifier after the last '/'
+                        var identifier = locationUrl.match(/[^/]+$/)[0];
+                        // Make a request to getPaymentRequest endpoint using the extracted identifier
+                        fetch("/app/swish/getPaymentRequest/" + identifier, {
+                            headers: {
+                                'X-API-Key': apiKey  // Include the API key in the headers
+                            }
+                        })
+                            .then(response => response.json())
+                            .then(data => {
+                                // Check if the payment request status is "PAID"
+                                if (data.status === "PAID") {
+                                    // Redirect to completed page with amount
+                                    window.location.href += "/donation_completed?amount=" + data.amount;
+                                } else {
+                                    // Redirect to error page if payment request status is not "PAID"
+                                    window.location.href = "/app/donate/error";
+                                }
+                            })
+                            .catch(error => {
+                                // Redirect to error page if there's an error in fetching payment request
+                                console.error('Error fetching payment request:', error);
+                                window.location.href = "/app/donate/error";
+                            });
+                    } else {
+                        // Redirect to error page if no location URL found in headers
+                        window.location.href = "/app/donate/error";
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    console.log('Error message:', error.message);
+                    // Redirect to error page for network issues
+                    window.location.href = "/app/donate/error";
+                });
+        });
+
+        // Function to validate phone number
+        function isValidPhoneNumber(phoneNumber) {
+            // Your phone number validation logic here
+            // For example, check if the phone number has a valid format (/^\d{7,}$/) but only below nr works with sandbox
+            return phoneNumber.match(46767154900);
+        }
+    </script>
+
+</body>
+
+</html>
